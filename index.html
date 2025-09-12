@@ -37,7 +37,7 @@
       font-family: var(--font-family--font-secondary);
       text-align: center;
       text-transform: uppercase;
-      font-size: 18vw;
+      font-size: 16vw;
       font-weight: 400;
       line-height: .95;
       color: #fff;
@@ -53,7 +53,7 @@
     .tagline {
       color: #fff;
       text-align: center;
-      font-size: 1.3rem;
+      font-size: 2rem;
       font-weight: 600;
       letter-spacing: 0;
       margin: 1vw 0 4vw 0;
@@ -100,6 +100,11 @@
 
     /* ✅ Mobile fix */
     @media (max-width: 750px) {
+      
+      .tagline { font-size: 1rem; }
+      .favorite-quote {
+         text-align: center !important;
+      }
       .about-grid {
         flex-direction: column-reverse; /* photo above text */
         align-items: center;
@@ -223,11 +228,10 @@
       .container { max-width: 900px; }
     }
     @media(min-width: 700px) {
-      .hero-heading { font-size: 12vw; }
       .container { max-width: 720px; padding: 0 24px; }
       .section-title { font-size: 2rem; }
       .section-content { font-size: 1.23rem; }
-      .favorite-quote { font-size: 1.09rem; padding: 14px 20px; }
+      .favorite-quote { font-size: 1.09rem; padding: 14px 20px;}
       .social-link { width: 55px; height: 55px; font-size: 2.1rem; line-height: 55px; }
       footer { font-size: 2rem; padding: 44px 0 30px 0; }
     }
@@ -247,7 +251,7 @@
         <div class="about-content">
           <div class="section-title">About Me</div>
           <div class="section-content">
-            Spirituality, village life, and being a Sanatani/Hindustani are close to my heart.<br>
+            Spirituality, village life, and my Sanatani/Hindustani values guide my life and work.<br>
             I also like sketching, writing poems in Kannada, and exploring new tech.<br>
             I am a front-end developer who enjoys coding in JavaScript.
           </div>
