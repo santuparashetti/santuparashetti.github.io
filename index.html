@@ -1,12 +1,288 @@
----
-layout: page
-title: Santosh Parashetti
-subtitle: Welcome | Namaskara | Belagavi, Karnataka, India
----
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Santosh Parashetti - Introduction</title>
+  <style>
+    :root {
+      --font-family--font-secondary: 'Anton', sans-serif;
+      --content-max-width: 98vw;
+    }
+    html {
+      box-sizing: border-box;
+      background: #fff;
+      color: #111;
+      font-size: 16px;
+      scroll-behavior: smooth;
+    }
+    body {
+      margin:0; padding:0;
+      font-family: 'Oswald', Arial, sans-serif;
+      background: #fff;
+      color: #111;
+    }
+    .hero {
+      width: 100vw;
+      min-height: 150px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: #111;
+      padding: 9vw 0 0vw 0;
+      overflow: hidden;
+    }
+    .hero-heading {
+      font-family: var(--font-family--font-secondary);
+      text-align: center;
+      text-transform: uppercase;
+      font-size: 18vw;
+      font-weight: 400;
+      line-height: .95;
+      color: #fff;
+      margin: 0 0 2vw 0;
+      letter-spacing: -0.015em;
+      word-break: break-word;
+      background: linear-gradient(90deg, #fff 80%, #ccc 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-fill-color: transparent;
+    }
+    .tagline {
+      color: #fff;
+      text-align: center;
+      font-size: 1.3rem;
+      font-weight: 600;
+      letter-spacing: 0;
+      margin: 1vw 0 4vw 0;
+      font-family: 'Oswald', Arial, sans-serif;
+    }
+    .container {
+      max-width: var(--content-max-width);
+      margin: 0 auto;
+      padding: 0 4vw;
+    }
 
-<div class="aboutme-link">
-    <a href="/aboutme/">
-        <span class="thin">About</span><span class="thick">Me</span>
-    </a>
-    <p>lets check it out</p>    
-</div>
+    /* About Section layout */
+    .about-grid {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 48px;
+      margin-bottom: 4vw;
+      margin-top: 48px;
+    }
+    .profile-photo {
+      display: block;
+      width: 230px;
+      max-width: 38vw;
+      height: 230px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 6px solid #fff;
+      box-shadow: 0 8px 24px #0003, 0 2px 14px #3332;
+      background: #eee;
+      margin: 0;
+      transition: box-shadow 0.2s;
+      flex-shrink: 0;
+    }
+    .profile-photo:hover { box-shadow: 0 12px 40px #0004; }
+    .about-content {
+      min-width: 220px;
+    }
+
+    @media (max-width: 1000px) {
+      .about-grid { gap: 28px; }
+      .profile-photo { width: 155px; height: 155px; }
+    }
+
+    /* ✅ Mobile fix */
+    @media (max-width: 750px) {
+      .about-grid {
+        flex-direction: column-reverse; /* photo above text */
+        align-items: center;
+        gap: 12px;
+        margin-top: 28px;
+        margin-bottom: 28px;
+      }
+      .profile-photo {
+        width: 120px;
+        height: 120px;
+        max-width: 60vw;
+        margin: 0 auto; /* center */
+        display: block;
+      }
+      .about-content {
+        width: 100%;
+        min-width: 0;
+        text-align: center; /* center text */
+      }
+      .section-title {
+        text-align: center;
+      }
+      .section-content {
+        text-align: center;
+      }
+    }
+
+    .section-title {
+      font-size: 2rem;
+      font-family: var(--font-family--font-secondary);
+      text-transform: uppercase;
+      font-weight: 400;
+      margin: 2vw 0 2vw 0;
+      letter-spacing: 1px;
+      color: #111;
+      text-align: left;
+    }
+    .section-content {
+      font-size: 1.25rem;
+      line-height: 1.5;
+      margin-bottom: 2vw;
+      color: #222;
+      max-width: 100%;
+      text-align: left;
+    }
+    .favorite-quote {
+      font-size: 1rem;
+      font-style: italic;
+      letter-spacing: 0.1rem;
+      color: #444;
+      background: #f5f5f5;
+      border-left: 4px solid #111;
+      padding: 12px 13px;
+      margin: 6vw 0;
+      border-radius: 7px;
+      max-width: 94vw;
+      text-align: left;
+    }
+    .explore-list {
+      margin: 0;
+      padding-left: 1.15em;
+    }
+    .explore-list li {
+      margin: 0.3em 0;
+      list-style: disc;
+    }
+    .social-links {
+      margin: 3vw 0 6vw 0;
+      display: flex;
+      justify-content: flex-start;
+      gap: 19px;
+      flex-wrap: wrap;
+    }
+    @media(max-width:700px) {
+      .social-links { justify-content: center; }
+    }
+    .social-link {
+      display: inline-block;
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      background: #fff;
+      color: #111;
+      font-size: 1.5rem;
+      text-align: center;
+      line-height: 45px;
+      box-shadow: 0 1px 7px #1111;
+      transition: background 0.3s, color 0.3s, transform 0.15s;
+      border: 2px solid #111;
+    }
+    .social-link:hover {
+      background: #111;
+      color: #fff;
+      transform: scale(1.08) rotate(-3deg);
+      border-color: #fff;
+    }
+    .social-link.pinterest {
+      color: #e60023;
+    }
+    .social-link.pinterest:hover {
+      background: #e60023;
+      color: #fff;
+      border-color: #e60023;
+    }
+    footer {
+      background: #111;
+      color: #fff;
+      padding: 28px 0 18px 0;
+      text-align: center;
+      font-size: 1.25rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      cursor: pointer;
+    }
+    @media(min-width: 1200px) {
+      .container { max-width: 1100px; }
+      .profile-photo { width: 260px; height: 260px; }
+    }
+    @media(min-width: 1000px) and (max-width:1199px) {
+      .container { max-width: 900px; }
+    }
+    @media(min-width: 700px) {
+      .hero-heading { font-size: 12vw; }
+      .container { max-width: 720px; padding: 0 24px; }
+      .section-title { font-size: 2rem; }
+      .section-content { font-size: 1.23rem; }
+      .favorite-quote { font-size: 1.09rem; padding: 14px 20px; }
+      .social-link { width: 55px; height: 55px; font-size: 2.1rem; line-height: 55px; }
+      footer { font-size: 2rem; padding: 44px 0 30px 0; }
+    }
+  </style>
+  <link href="https://fonts.googleapis.com/css?family=Anton:400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css?family=Oswald:400,700,900&display=swap" rel="stylesheet">
+</head>
+<body>
+  <section class="hero">
+    <h1 class="hero-heading">Santosh Parashetti</h1>
+    <div class="tagline">Belagavi/BLR, Karnataka, India</div>
+  </section>
+  <div class="container">
+    <section id="about">
+      <div class="about-grid">
+        <div class="about-content">
+          <div class="section-title">About Me</div>
+          <div class="section-content">
+            Spirituality, village life, and being a Sanatani/Hindustani are close to my heart.<br>
+            I also like sketching, writing poems in Kannada, and exploring new tech.<br>
+            I am a front-end developer who enjoys coding in JavaScript.
+          </div>
+        </div>
+        <img src="https://pbs.twimg.com/profile_images/1963313801241001984/iVnqKXhb_400x400.jpg" alt="Santosh Parashetti" class="profile-photo"/>
+      </div>
+    </section>
+    <section id="explore">
+      <div class="section-title">What I Explore</div>
+      <div class="section-content">
+        <ul class="explore-list">
+          <li>Drawing and art</li>
+          <li>Poetry in Kannada</li>
+          <li>Learning about new technologies</li>
+          <li>Exploring spirituality and living as a Sanatani/Hindustani</li>
+        </ul>
+      </div>
+    </section>
+    <section id="quote">
+      <div class="favorite-quote">
+        “Janani Janmabhūmishcha Swargādapi Garīyasī”
+      </div>
+    </section>
+    <section id="contact">
+      <div class="section-title">Contact & Social</div>
+      <div class="social-links">
+        <a class="social-link" href="mailto:santu.parashetti@gmail.com"><i class="fa fa-envelope"></i></a>
+        <a class="social-link" href="https://www.instagram.com/santuparashetti" target="_blank"><i class="fab fa-instagram"></i></a>
+        <a class="social-link" href="https://www.linkedin.com/in/santoshparashetti/" target="_blank"><i class="fab fa-linkedin"></i></a>
+        <a class="social-link pinterest" href="https://in.pinterest.com/santuparashetti/sketches/" target="_blank"><i class="fab fa-pinterest-p"></i></a>
+      </div>
+    </section>
+  </div>
+  <footer onclick="window.scrollTo({top:0,behavior:'smooth'})">
+    Back To Top ↑
+  </footer>
+</body>
+</html>
