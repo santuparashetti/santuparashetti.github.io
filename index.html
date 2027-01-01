@@ -80,8 +80,58 @@ h1{font-family:var(--heading);font-weight:700;line-height:.98;letter-spacing:-.0
 .back:hover{color:var(--orange)}
 [data-theme=dark] .collage{background:#faf9f6;border-radius:14px;margin-inline:0}
 [data-theme=dark] .brand svg{filter:invert(1) hue-rotate(180deg) saturate(1.15);mix-blend-mode:screen}[data-theme=dark] .signature svg,[data-theme=dark] .interest-art{mix-blend-mode:normal}
-.reveal{transition:opacity .6s ease,transform .6s cubic-bezier(.25,.8,.25,1)}
-.motion .reveal:not(.visible){opacity:0;transform:translateY(12px)}
+/* Sketchbook motion: one-time illustrated entrance and scroll reveals;
+   transform/opacity only for movement, no timers or looping decoration. */
+:root{--ease-sketch:cubic-bezier(.22,1,.36,1);--ease-feedback:cubic-bezier(.2,.7,.2,1)}
+@keyframes paper-in{from{opacity:0;transform:translateY(22px) scale(.975)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes ink-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes signature-in{from{clip-path:inset(0 100% 0 0);opacity:.25}to{clip-path:inset(0 0 0 0);opacity:1}}
+@keyframes stroke-in{from{transform:rotate(-4deg) skewX(-17deg) scaleX(0)}to{transform:rotate(-4deg) skewX(-17deg) scaleX(1)}}
+@keyframes sketch-in{from{opacity:0;transform:translateY(12px) rotate(-3deg) scale(.97)}to{opacity:1;transform:translateY(0) rotate(0) scale(1)}}
+@keyframes unfold{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes icon-swap{from{opacity:.35;transform:rotate(-25deg) scale(.82)}to{opacity:1;transform:rotate(0) scale(1)}}
+@keyframes tick-in{from{opacity:.2;transform:scale(.8)}to{opacity:1;transform:scale(1)}}
+.intro .header-inner{animation:ink-in .52s var(--ease-sketch) both}
+.intro .collage{animation:paper-in .8s var(--ease-sketch) .045s both}
+.intro .hero-copy h1{animation:ink-in .62s var(--ease-sketch) .16s both}
+.intro .signature svg{animation:signature-in .85s var(--ease-sketch) .27s both}
+.intro .location{animation:ink-in .48s var(--ease-sketch) .38s both}
+.intro .actions .cta{animation:ink-in .45s var(--ease-sketch) .46s backwards}
+.intro .actions .cta:nth-child(2){animation-delay:.52s}
+.collage svg{transform:translate(var(--art-x,0px),var(--art-y,0px)) scale(var(--art-scale,1));transition:transform .45s var(--ease-sketch)}
+.section-title::after{transform-origin:left center}
+.motion .reveal{transition:opacity .56s var(--ease-sketch),transform .56s var(--ease-sketch)}
+.motion .reveal:not(.visible):not(:focus-within){opacity:0;transform:translateY(16px)}
+.motion .reveal.visible .section-title::after{animation:stroke-in .65s var(--ease-sketch) .12s both}
+.motion .interest{--stagger:0ms}
+.motion .interest:nth-child(2){--stagger:85ms}
+.motion .interest:nth-child(3){--stagger:170ms}
+.motion .interest:nth-child(4){--stagger:255ms}
+.motion .reveal.visible .interest{animation:sketch-in .62s var(--ease-sketch) calc(80ms + var(--stagger)) backwards;transform-origin:50% 60%}
+.motion .reveal.visible .quote{animation:unfold .65s var(--ease-sketch) backwards}
+.motion .reveal.visible .contact-list li{animation:ink-in .45s var(--ease-sketch) backwards}
+.motion .reveal.visible .contact-list li:nth-child(2){animation-delay:60ms}
+.motion .reveal.visible .contact-list li:nth-child(3){animation-delay:120ms}
+.motion .reveal.visible .contact-list li:nth-child(4){animation-delay:180ms}
+.brand svg,.theme,.cta,.cta svg,.social svg,.copy svg,.back{transition:transform .24s var(--ease-feedback),color .2s,background .2s,border-color .2s,box-shadow .24s}
+.theme{transition:background .24s,transform .21s}
+.theme svg{animation:icon-swap .35s var(--ease-sketch)}
+.theme:active,.copy:active,.social:active,.cta:active{transform:scale(.96)}
+.cta:active{transition-duration:.13s}
+.cta:focus-visible,.social:focus-visible,.theme:focus-visible{opacity:1;animation:none}
+.copy .check{display:none}.copy.copied .copy-icon{display:none}.copy.copied .check{display:block;animation:tick-in .26s var(--ease-sketch)}
+.reveal:focus-within{opacity:1!important;transform:none!important}
+@media(hover:hover) and (pointer:fine){
+ .brand:hover svg{transform:rotate(-5deg) scale(1.05)}
+ .theme:hover{background:var(--soft);transform:rotate(8deg)}
+ .cta:hover{box-shadow:0 7px 18px #23160c12}
+ .cta.primary:hover svg{transform:translateY(3px)}
+ .cta.secondary:hover svg{transform:translate(2px,-2px)}
+ .interest:hover .interest-art{transform:translateY(-6px) rotate(-3deg) scale(1.035)}
+ .social:hover svg{transform:scale(1.09) rotate(-4deg)}
+ .back:hover{transform:translateY(-2px)}
+}
+@media(hover:none){.cta:hover,.social:hover,.interest:hover .interest-art{transform:none}.cta:active,.social:active{transform:scale(.96)}}
 @media(min-width:681px){
  .shell{width:min(1120px,calc(100% - 80px))}.header-inner{min-height:94px}.brand{width:76px}.nav{gap:38px}.theme{margin-left:10px}
  .hero{grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:clamp(18px,3vw,54px);padding:20px 0 66px;min-height:450px}
@@ -95,7 +145,7 @@ h1{font-family:var(--heading);font-weight:700;line-height:.98;letter-spacing:-.0
 }
 @media(min-width:681px) and (max-width:880px){.shell{width:calc(100% - 48px)}.header-inner{min-height:78px}.hero{gap:18px;min-height:auto;padding-bottom:45px}.nav{gap:22px}.about{grid-template-columns:190px 1fr;gap:20px}.interest p{font-size:15px}.cta{font-size:13px}.location{font-size:14px}}
 @media(max-width:360px){.shell{width:calc(100% - 30px)}.header-inner{gap:6px;min-height:57px}.brand{width:46px}.nav{gap:11px}.nav a{font-size:12px}.theme{width:42px;height:42px}.cta{font-size:12px}.section-title{font-size:27px}.interest p{font-size:12.5px}.quote{padding:13px 16px 13px 12px}.social{font-size:11.5px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.motion .reveal:not(.visible){opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.motion .reveal:not(.visible){opacity:1;transform:none}.collage svg{transform:none!important}}
 </style>
 <!-- Existing Google Analytics retained; preview tests intercept analytics calls. -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-1H0XYKBLLS"></script>
@@ -130,7 +180,7 @@ h1{font-family:var(--heading);font-weight:700;line-height:.98;letter-spacing:-.0
 <li class="interest"><svg class="interest-art" viewBox="42 1517 265 125" aria-hidden="true"><use href="#reference-artwork" filter="url(#orange-art)"/></svg><p>Learning about new technologies</p></li>
 <li class="interest"><svg class="interest-art" viewBox="368 1513 275 121" aria-hidden="true"><use href="#reference-artwork" filter="url(#orange-art)"/></svg><p>Exploring spirituality and living as a Sanatani/Hindustani</p></li>
 </ul></section>
-<section id="quote" class="quote-area reveal" aria-label="Favorite quote"><div class="quote"><blockquote id="quote-text">“Janani Janmabhūmishcha Swargādapi Garīyasī”</blockquote><button class="copy" type="button" aria-label="Copy quote" title="Copy quote"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="3" width="12" height="14" rx="2"/><path d="M16 20H6a2 2 0 0 1-2-2V8"/></svg></button></div><p class="toast" role="status" aria-live="polite"></p></section>
+<section id="quote" class="quote-area reveal" aria-label="Favorite quote"><div class="quote"><blockquote id="quote-text">“Janani Janmabhūmishcha Swargādapi Garīyasī”</blockquote><button class="copy" type="button" aria-label="Copy quote" title="Copy quote"><svg class="copy-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="3" width="12" height="14" rx="2"/><path d="M16 20H6a2 2 0 0 1-2-2V8"/></svg><svg class="check" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg></button></div><p class="toast" role="status" aria-live="polite"></p></section>
 <section id="contact" class="section reveal" aria-labelledby="contact-title"><h2 class="section-title" id="contact-title">Contact &amp; Social</h2>
 <ul class="contact-list">
 <li><a class="social" href="mailto:santu.parashetti@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>Email</a></li>
@@ -144,8 +194,38 @@ h1{font-family:var(--heading);font-weight:700;line-height:.98;letter-spacing:-.0
 sync();theme.addEventListener('click',()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('sp-sketchbook-theme',root.dataset.theme)}catch(e){}sync()});
 let queued=false;function update(){queued=false;let total=root.scrollHeight-innerHeight;progress.style.transform='scaleX('+(total>0?Math.max(0,Math.min(1,scrollY/total)):0)+')';let current=null;for(let s of sections)if(s.getBoundingClientRect().top<=innerHeight*.34)current=s.id;if(total>0&&scrollY>=total-3)current='contact';for(let a of nav){if(a.hash==='#'+current)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')}}
 function schedule(){if(!queued){queued=true;requestAnimationFrame(update)}}addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule);update();
-if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){root.classList.add('motion');const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}}),{threshold:.02});document.querySelectorAll('.reveal').forEach(el=>io.observe(el))}
-const copy=document.querySelector('.copy'),toast=document.querySelector('.toast');let timer;copy.addEventListener('click',async()=>{const value=document.querySelector('#quote-text').textContent;try{if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(value);else{let t=document.createElement('textarea');t.value=value;t.style.position='fixed';t.style.opacity='0';document.body.append(t);t.select();let ok=document.execCommand('copy');t.remove();copy.focus();if(!ok)throw new Error('Copy unavailable')}toast.textContent='Quote copied!'}catch(e){toast.textContent='Select the quote to copy it.'}clearTimeout(timer);timer=setTimeout(()=>toast.textContent='',2200)});
+const motionPreference=matchMedia('(prefers-reduced-motion: reduce)');
+const reveals=[...document.querySelectorAll('.reveal')];
+let observer;
+function reveal(el){el.classList.add('visible');if(observer)observer.unobserve(el)}
+function configureMotion(){
+ if(observer){observer.disconnect();observer=null}
+ if(motionPreference.matches){root.classList.remove('intro','motion');reveals.forEach(reveal);return}
+ if('IntersectionObserver' in window){
+  root.classList.add('motion');
+  observer=new IntersectionObserver(entries=>{for(const e of entries)if(e.isIntersecting)reveal(e.target)},{threshold:0.05});
+  reveals.filter(el=>!el.classList.contains('visible')).forEach(el=>observer.observe(el));
+ }else{reveals.forEach(reveal)}
+}
+if(!motionPreference.matches&&!location.hash&&scrollY===0)root.classList.add('intro');
+configureMotion();
+motionPreference.addEventListener?.('change',configureMotion);
+for(const el of reveals)el.addEventListener('focusin',()=>reveal(el));
+const collage=document.querySelector('.collage');
+const finePointer=matchMedia('(hover:hover) and (pointer:fine)');
+let artFrame=0,artX=0,artY=0;
+function resetArt(){cancelAnimationFrame(artFrame);artFrame=0;collage.style.removeProperty('--art-x');collage.style.removeProperty('--art-y');collage.style.removeProperty('--art-scale')}
+collage.addEventListener('pointermove',e=>{
+ if(!finePointer.matches||motionPreference.matches||e.pointerType!=='mouse')return;
+ const r=collage.getBoundingClientRect();
+ artX=(e.clientX-r.left-r.width/2)/r.width*5;
+ artY=(e.clientY-r.top-r.height/2)/r.height*5;
+ if(!artFrame)artFrame=requestAnimationFrame(()=>{artFrame=0;collage.style.setProperty('--art-x',artX.toFixed(2)+'px');collage.style.setProperty('--art-y',artY.toFixed(2)+'px');collage.style.setProperty('--art-scale','1.015')});
+});
+collage.addEventListener('pointerleave',resetArt);
+motionPreference.addEventListener?.('change',resetArt);
+finePointer.addEventListener?.('change',resetArt);
+const copy=document.querySelector('.copy'),toast=document.querySelector('.toast');let timer;copy.addEventListener('click',async()=>{const value=document.querySelector('#quote-text').textContent;try{if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(value);else{let t=document.createElement('textarea');t.value=value;t.style.position='fixed';t.style.opacity='0';document.body.append(t);t.select();let ok=document.execCommand('copy');t.remove();copy.focus();if(!ok)throw new Error('Copy unavailable')}toast.textContent='Quote copied!';copy.classList.add('copied')}catch(e){copy.classList.remove('copied');toast.textContent='Select the quote to copy it.'}clearTimeout(timer);timer=setTimeout(()=>{toast.textContent='';copy.classList.remove('copied')},2200)});
 })();
 </script>
 <!-- Fonts: DM Sans and Poppins, SIL Open Font License 1.1. The respective upstream license files are reproduced in font-licenses.txt. -->
