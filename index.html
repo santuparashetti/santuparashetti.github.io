@@ -1,296 +1,213 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101614">
   <title>Santosh Parashetti - Introduction</title>
-  <style>
-    :root {
-      --font-family--font-secondary: 'Anton', sans-serif;
-      --content-max-width: 98vw;
-    }
-    html {
-      box-sizing: border-box;
-      background: #fff;
-      color: #111;
-      font-size: 16px;
-      scroll-behavior: smooth;
-      overflow-x: hidden;
-    }
-    body {
-      margin:0; padding:0;
-      font-family: 'Oswald', Arial, sans-serif;
-      background: #fff;
-      color: #111;
-    }
-    .hero {
-      width: 100vw;
-      min-height: 150px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      background: #111;
-      padding: 5vw 0 0vw 0;
-      overflow: hidden;
-    }
-    .hero-heading {
-      font-family: var(--font-family--font-secondary);
-      text-align: center;
-      text-transform: uppercase;
-      font-size: 7vw;
-      font-weight: 400;
-      line-height: .95;
-      color: #fff;
-      margin: 0 0 2vw 0;
-      letter-spacing: -0.015em;
-      word-break: break-word;
-      background: linear-gradient(90deg, #fff 80%, #ccc 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      text-fill-color: transparent;
-    }
-    .tagline {
-      color: #fff;
-      text-align: center;
-      font-size: 2rem;
-      font-weight: 600;
-      letter-spacing: 0;
-      margin: 1vw 0 4vw 0;
-      font-family: 'Oswald', Arial, sans-serif;
-    }
-    .container {
-      max-width: var(--content-max-width);
-      margin: 0 auto;
-      padding: 0 4vw;
-    }
-
-    /* About Section layout */
-    .about-grid {
-      display: flex;
-      align-items: center;
-      justify-content: flex-start;
-      gap: 48px;
-      margin-bottom: 2vw;
-      margin-top: 48px;
-    }
-    .profile-photo {
-      display: block;
-      width: 230px;
-      max-width: 38vw;
-      height: 230px;
-      object-fit: cover;
-      border-radius: 50%;
-      border: 6px solid #fff;
-      box-shadow: 0 8px 24px #0003, 0 2px 14px #3332;
-      background: #eee;
-      margin: 0;
-      transition: box-shadow 0.2s;
-      flex-shrink: 0;
-    }
-    .profile-photo:hover { box-shadow: 0 12px 40px #0004; }
-    .about-content {
-      min-width: 220px;
-    }
-
-    @media (max-width: 1000px) {
-      .about-grid { gap: 28px; }
-      .profile-photo { width: 155px; height: 155px; }
-    }
-
-    /* ✅ Mobile fix */
-    @media (max-width: 750px) {
-      
-      .tagline { font-size: 1rem; }
-      .hero-heading {
-         font-size: 5rem;
-      }
-      .favorite-quote {
-         text-align: center !important;
-         margin: 6vw 0 !important;
-      }
-      .about-grid {
-        flex-direction: column-reverse; /* photo above text */
-        align-items: center;
-        gap: 12px;
-        margin-top: 28px;
-        margin-bottom: 28px;
-      }
-      .profile-photo {
-        width: 155px;
-        height: 155px;
-        max-width: 60vw;
-        margin: 0 auto; /* center */
-        display: block;
-      }
-      .about-content {
-        width: 100%;
-        min-width: 0;
-        text-align: center; /* center text */
-      }
-      .section-title {
-        text-align: center;
-      }
-      .section-content {
-        text-align: center;
-      }
-    }
-
-    .section-title {
-      font-size: 2rem;
-      font-family: var(--font-family--font-secondary);
-      text-transform: uppercase;
-      font-weight: 400;
-      margin: 2vw 0 2vw 0;
-      letter-spacing: 1px;
-      color: #111;
-      text-align: left;
-    }
-    .section-content {
-      font-size: 1.25rem;
-      line-height: 1.5;
-      margin-bottom: 2vw;
-      color: #222;
-      max-width: 100%;
-      text-align: left;
-    }
-    .favorite-quote {
-      font-size: 1rem;
-      font-style: italic;
-      letter-spacing: 0.1rem;
-      color: #444;
-      background: #f5f5f5;
-      border-left: 4px solid #111;
-      padding: 12px 13px;
-      margin: 3vw 0;
-      border-radius: 7px;
-      max-width: 94vw;
-      text-align: left;
-    }
-    .explore-list {
-      margin: 0;
-      padding-left: 1.15em;
-    }
-    .explore-list li {
-      margin: 0.3em 0;
-      list-style: disc;
-    }
-    .social-links {
-      margin: 2vw 0 3vw 0;
-      display: flex;
-      justify-content: flex-start;
-      gap: 19px;
-      flex-wrap: wrap;
-    }
-    @media(max-width:700px) {
-      .social-links { justify-content: center; margin-bottom: 1.5rem;}
-    }
-    .social-link {
-      display: inline-block;
-      width: 45px;
-      height: 45px;
-      border-radius: 50%;
-      background: #fff;
-      color: #111;
-      font-size: 1.5rem;
-      text-align: center;
-      line-height: 45px;
-      box-shadow: 0 1px 7px #1111;
-      transition: background 0.3s, color 0.3s, transform 0.15s;
-      border: 2px solid #111;
-    }
-    .social-link:hover {
-      background: #111;
-      color: #fff;
-      transform: scale(1.08) rotate(-3deg);
-      border-color: #fff;
-    }
-    footer {
-      background: #111;
-      color: #fff;
-      padding: 28px 0 18px 0;
-      text-align: center;
-      font-size: 1.25rem;
-      font-weight: 900;
-      text-transform: uppercase;
-      letter-spacing: 3px;
-      cursor: pointer;
-    }
-    @media(min-width: 1200px) {
-      .container { max-width: 1100px; }
-      .profile-photo { width: 260px; height: 260px; }
-    }
-    @media(min-width: 1000px) and (max-width:1199px) {
-      .container { max-width: 900px; }
-    }
-    @media(min-width: 700px) {
-      .container { max-width: 720px; padding: 0 24px; }
-      .section-title { font-size: 3rem; }
-      .section-content { font-size: 1.5rem; }
-      .favorite-quote { font-size: 1.5rem; padding: 14px 20px;}
-      .social-link { width: 55px; height: 55px; font-size: 2.1rem; line-height: 55px; }
-      footer { font-size: 2rem; padding: 44px 0 30px 0; }
-    }
-  </style>
-  <link href="https://fonts.googleapis.com/css?family=Anton:400&display=swap" rel="stylesheet">
+  <meta name="description" content="A JS-loving front-end dev, who also enjoys sketching and writing poems, staying rooted in spirituality, village culture, and Sanatani/Hindustani values — blending creativity with tech.">
+  <script>try{const t=localStorage.getItem('sp-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
-  <link href="https://fonts.googleapis.com/css?family=Oswald:400,700,900&display=swap" rel="stylesheet">
+  <style>
+    :root{color-scheme:dark;--bg:#101614;--surface:#18211e;--surface2:#202b26;--text:#f2f4e9;--muted:#a7b5a9;--accent:#c5f277;--accent-ink:#14200b;--line:#34443a;--soft:#24342a;--shadow:0 26px 80px #0003;--display:'Space Grotesk',Arial,sans-serif;--body:'DM Sans',Arial,sans-serif}
+    [data-theme=light]{color-scheme:light;--bg:#f4f5ed;--surface:#fff;--surface2:#e9eee3;--text:#142018;--muted:#526257;--accent:#39732b;--accent-ink:#fff;--line:#ced8c9;--soft:#e1ead8;--shadow:0 26px 80px #33452b14}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:100px}
+    body{margin:0;background:var(--bg);color:var(--text);font-family:var(--body);line-height:1.6;transition:background .3s,color .3s}
+    a{color:inherit;text-decoration:none}
+    button{font:inherit;color:inherit;cursor:pointer}
+    button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:5px}
+    .wrap{width:min(1160px,calc(100% - 96px));margin-inline:auto}
+    .skip{position:absolute;left:12px;top:-60px;background:var(--accent);color:var(--accent-ink);padding:10px 16px;z-index:200}
+    .skip:focus{top:12px}
+    .progress{position:fixed;top:0;left:0;height:3px;width:100%;transform:scaleX(0);transform-origin:left;background:var(--accent);z-index:110}
+    .header{position:sticky;top:0;z-index:100;border-bottom:1px solid var(--line);background:var(--bg);background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(18px)}
+    .header-inner{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .mark{font-family:var(--display);font-weight:700;letter-spacing:-.13em;font-size:32px;line-height:1;color:var(--accent);display:inline-flex;align-items:center;min-width:48px}
+    .mark span{color:var(--text)}
+    nav{display:flex;gap:clamp(16px,3vw,36px);align-items:center}
+    nav a{font-size:14px;color:var(--muted);font-weight:600;position:relative;padding:12px 0;white-space:nowrap}
+    nav a:hover,nav a[aria-current=true]{color:var(--text)}
+    nav a::after{content:"";position:absolute;height:2px;bottom:5px;left:0;right:0;transform:scaleX(0);background:var(--accent);transition:transform .25s}
+    nav a[aria-current=true]::after,nav a:hover::after{transform:scaleX(1)}
+    .icon-button{display:inline-grid;place-items:center;width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:var(--surface);transition:transform .25s,background .25s}
+    .icon-button:hover{transform:rotate(12deg);background:var(--soft)}
+    .theme-toggle .moon{display:none}
+    [data-theme=light] .theme-toggle .moon{display:inline}
+    [data-theme=light] .theme-toggle .sun{display:none}
+    .hero{display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:clamp(35px,6vw,90px);min-height:610px;padding-top:72px;padding-bottom:84px;position:relative}
+    .location{display:flex;align-items:center;gap:10px;color:var(--muted);font-weight:500;margin:0 0 26px;font-size:15px}
+    .location i{color:var(--accent)}
+    h1,h2,h3,p{margin-top:0}
+    h1{font-family:var(--display);font-weight:700;font-size:clamp(57px,7.2vw,112px);letter-spacing:-.075em;line-height:.96;margin:0 0 34px;overflow-wrap:normal}
+    h1 span{display:block;color:var(--accent)}
+    .hero-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+    .button{display:inline-flex;align-items:center;gap:10px;justify-content:center;min-height:49px;padding:12px 20px;border:1px solid var(--line);border-radius:10px;background:var(--surface);font-size:14px;font-weight:700;transition:transform .2s,background .2s}
+    .button:hover{transform:translateY(-3px);background:var(--soft)}
+    .button.primary{border-color:var(--accent);background:var(--accent);color:var(--accent-ink)}
+    .button.primary:hover{filter:brightness(1.08)}
+    .portrait-stage{position:relative;isolation:isolate;aspect-ratio:1/1;display:grid;place-items:center;max-width:450px;width:100%;justify-self:end;border:1px solid var(--line);border-radius:42% 42% 24px 24px;background:radial-gradient(ellipse at 50% 36%,var(--soft),var(--surface) 74%);box-shadow:var(--shadow);overflow:hidden;perspective:850px}
+    .portrait-stage::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:32px 32px;opacity:.45;mask-image:radial-gradient(ellipse,transparent 22%,black 100%);pointer-events:none}
+    .orbit{position:absolute;inset:8%;border-radius:50%;border:1px solid var(--line);animation:orbit 22s linear infinite;pointer-events:none}
+    .orbit::before,.orbit::after{content:"";position:absolute;border-radius:50%;background:var(--accent);width:9px;height:9px;left:50%;top:-5px;box-shadow:0 0 12px color-mix(in srgb,var(--accent) 22%,transparent)}
+    .orbit::after{width:5px;height:5px;left:6%;top:73%}
+    .orbit.second{inset:15%;animation-direction:reverse;animation-duration:30s;border-style:dashed}
+    .photo-frame{width:66%;aspect-ratio:1;position:relative;display:grid;place-items:center;border-radius:50%;border:1px solid var(--accent);padding:8px;transform:rotateX(var(--ry,0deg)) rotateY(var(--rx,0deg));transition:transform .26s ease;box-shadow:0 18px 50px #0003;background:var(--surface)}
+    .photo-fallback{position:absolute;inset:9px;border-radius:50%;display:grid;place-items:center;background:var(--soft);color:var(--accent);font:700 clamp(46px,7vw,90px)/1 var(--display);letter-spacing:-.1em}
+    .profile-photo{position:relative;display:block;width:100%;height:100%;aspect-ratio:1;object-fit:cover;border-radius:50%}
+    .profile-photo[hidden]{display:none}
+    @keyframes orbit{to{transform:rotate(360deg)}}
+    .section{padding:76px 0;border-top:1px solid var(--line)}
+    .section-heading{font:700 clamp(34px,4.6vw,56px)/1.03 var(--display);letter-spacing:-.055em;margin:0 0 32px}
+    .about{display:grid;grid-template-columns:1fr 2fr;align-items:start;gap:50px}
+    .about .section-heading{margin:0}
+    .about p{font-size:clamp(19px,2.35vw,29px);line-height:1.5;letter-spacing:-.035em;color:var(--muted);margin:0}
+    .about strong{color:var(--text);font-weight:600}
+    .interest-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:0;margin:0;list-style:none}
+    .interest-card{position:relative;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;min-height:203px;border:1px solid var(--line);border-radius:18px;background:var(--surface);padding:26px;transition:transform .3s,border-color .3s,background .3s}
+    .interest-card::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at var(--mx,80%) var(--my,20%),var(--soft),transparent 65%);opacity:0;transition:opacity .35s;pointer-events:none}
+    .interest-card:hover{transform:translateY(-4px);border-color:var(--accent)}
+    .interest-card:hover::after{opacity:1}
+    .interest-icon{width:56px;height:56px;display:grid;place-items:center;border-radius:16px;background:var(--soft);color:var(--accent);font-size:25px;transition:transform .3s}
+    .interest-card:hover .interest-icon{transform:rotate(-9deg) scale(1.08)}
+    .interest-card h3{font:500 clamp(20px,2.5vw,27px)/1.25 var(--display);margin:29px 0 0;letter-spacing:-.035em;max-width:29ch}
+    .quote-section{padding-top:0;padding-bottom:78px}
+    .quote-card{position:relative;isolation:isolate;overflow:hidden;margin:0;min-height:330px;padding:60px 52px 48px;border-radius:20px;background:var(--accent);color:var(--accent-ink);display:flex;align-items:center;justify-content:center;text-align:center}
+    .quote-card::before,.quote-card::after{content:"";position:absolute;z-index:-1;border:1px solid currentColor;opacity:.15;width:420px;height:420px;border-radius:50%;top:-250px;left:-110px}
+    .quote-card::after{top:auto;left:auto;bottom:-290px;right:-100px;width:500px;height:500px}
+    blockquote{margin:0;max-width:760px}
+    .quote-mark{font-family:Georgia,serif;font-size:90px;height:65px;line-height:1;display:block;opacity:.6}
+    blockquote p{font:500 clamp(29px,4.8vw,55px)/1.18 var(--display);letter-spacing:-.05em;margin:0}
+    .copy-button{position:absolute;right:20px;bottom:20px;min-height:42px;display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid currentColor;background:transparent;border-radius:9px;font-size:13px;font-weight:700}
+    .copy-button:hover{background:color-mix(in srgb,currentColor 10%,transparent)}
+    .copy-button:focus-visible{outline-color:currentColor}
+    .contact-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+    .social-link{min-height:86px;display:flex;align-items:center;gap:13px;padding:18px;border-radius:14px;border:1px solid var(--line);background:var(--surface);font-weight:600;transition:transform .25s,border-color .25s}
+    .social-link i{font-size:25px;color:var(--accent)}
+    .social-link:hover{transform:translateY(-4px);border-color:var(--accent)}
+    footer{border-top:1px solid var(--line)}
+    .footer-inner{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:32px 0;color:var(--muted)}
+    .back{font-size:14px;font-weight:600;display:flex;align-items:center;gap:10px}
+    .back:hover{color:var(--accent)}
+    .back i{display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;width:37px;height:37px;color:var(--accent)}
+    .motion-ready .reveal{opacity:0;transform:translateY(21px);transition:opacity .6s ease,transform .6s cubic-bezier(.22,.72,.25,1)}
+    .motion-ready .reveal.visible{opacity:1;transform:translateY(0)}
+    .hero-copy{animation:enter .8s cubic-bezier(.22,.72,.25,1) both}
+    .portrait-stage{animation:enter .9s .12s cubic-bezier(.22,.72,.25,1) both}
+    @keyframes enter{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+    @media(max-width:960px){.wrap{width:calc(100% - 64px)}.hero{min-height:auto;padding:68px 0;gap:34px}h1{font-size:clamp(49px,7.5vw,86px)}.contact-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:680px){.wrap{width:calc(100% - 36px)}.header-inner{height:64px;gap:12px}.mark{font-size:27px;min-width:32px}nav{gap:14px}nav a{font-size:12px}.icon-button{width:38px;height:38px}.hero{grid-template-columns:1fr;gap:32px;text-align:center;padding:42px 0 54px}.location{justify-content:center;font-size:13px;margin-bottom:22px}h1{font-size:clamp(55px,13.4vw,92px);margin-bottom:27px}.hero-actions{justify-content:center}.portrait-stage{justify-self:center;width:min(100%,340px);border-radius:38% 38% 18px 18px}.section{padding:48px 0}.about{grid-template-columns:1fr;gap:19px}.about p{font-size:21px}.section-heading{margin-bottom:23px}.interest-grid{gap:10px}.interest-card{min-height:167px;padding:17px;border-radius:14px}.interest-icon{width:44px;height:44px;font-size:21px;border-radius:12px}.interest-card h3{font-size:18px;margin-top:18px}.quote-section{padding-bottom:48px}.quote-card{min-height:285px;padding:34px 26px 66px;border-radius:16px}.quote-mark{font-size:74px;height:52px}.social-link{min-height:70px;padding:15px;font-size:14px}.social-link i{font-size:22px}.footer-inner{padding:24px 0}}
+    @media(max-width:360px){.wrap{width:calc(100% - 28px)}.header-inner{gap:8px}nav{gap:10px}.interest-grid{grid-template-columns:1fr}.interest-card{min-height:130px;flex-direction:row;align-items:center;gap:14px;justify-content:flex-start}.interest-card h3{margin:0}.interest-icon{flex:none}.social-link{padding:12px}.hero-actions{gap:7px}.button{padding:11px 14px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.motion-ready .reveal{opacity:1;transform:none}}
+  </style>
+  <!-- Existing Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-1H0XYKBLLS"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-1H0XYKBLLS');</script>
 </head>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-1H0XYKBLLS"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-1H0XYKBLLS');
-</script>
-<body>
-  <section class="hero">
-    <h1 class="hero-heading">Santosh Parashetti</h1>
-    <div class="tagline">Belagavi/BLR, Karnataka, India</div>
-  </section>
-  <div class="container">
-    <section id="about">
-      <div class="about-grid">
-        <div class="about-content">
-          <div class="section-title">About Me</div>
-          <div class="section-content">
-          A JS-loving front-end dev, who also enjoys sketching and writing poems, staying rooted in spirituality, village culture, and Sanatani/Hindustani values — blending creativity with tech.
-          </div>
+<body id="top">
+  <a href="#main" class="skip">Skip to content</a>
+  <div class="progress" aria-hidden="true"></div>
+  <header class="header">
+    <div class="wrap header-inner">
+      <a href="#top" class="mark" aria-label="Santosh Parashetti home">S<span>P</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#explore">Explore</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button type="button" class="icon-button theme-toggle" aria-label="Switch to light theme" title="Switch color theme"><span class="sun" aria-hidden="true">☀</span><span class="moon" aria-hidden="true">☾</span></button>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="location"><i class="fa-solid fa-location-dot" aria-hidden="true"></i>Belagavi/BLR, Karnataka, India</p>
+        <h1 id="hero-title">Santosh <span>Parashetti</span></h1>
+        <div class="hero-actions">
+          <a class="button primary" href="#about">About Me</a>
+          <a class="button" href="#contact">Contact &amp; Social</a>
         </div>
-        <img src="https://pbs.twimg.com/profile_images/1963313801241001984/iVnqKXhb_400x400.jpg" alt="Santosh Parashetti" class="profile-photo"/>
+      </div>
+      <div class="portrait-stage">
+        <div class="orbit" aria-hidden="true"></div>
+        <div class="orbit second" aria-hidden="true"></div>
+        <div class="photo-frame">
+          <div class="photo-fallback" aria-hidden="true">SP</div>
+          <img class="profile-photo" src="https://pbs.twimg.com/profile_images/1963313801241001984/iVnqKXhb_400x400.jpg" alt="Santosh Parashetti" width="400" height="400" fetchpriority="high">
+        </div>
       </div>
     </section>
-    <section id="explore">
-      <div class="section-title">What I Explore</div>
-      <div class="section-content">
-        <ul class="explore-list">
-          <li>Drawing and art</li>
-          <li>Poetry in Kannada</li>
-          <li>Learning about new technologies</li>
-          <li>Exploring spirituality and living as a Sanatani/Hindustani</li>
-        </ul>
+    <section class="section about reveal" id="about" aria-labelledby="about-title">
+      <h2 class="section-heading" id="about-title">About Me</h2>
+      <p>A <strong>JS-loving front-end dev</strong>, who also enjoys sketching and writing poems, staying rooted in spirituality, village culture, and Sanatani/Hindustani values — <strong>blending creativity with tech.</strong></p>
+    </section>
+    <section class="section" id="explore" aria-labelledby="explore-title">
+      <h2 class="section-heading reveal" id="explore-title">What I Explore</h2>
+      <ul class="interest-grid">
+        <li class="interest-card reveal"><span class="interest-icon" aria-hidden="true"><i class="fa-solid fa-pencil"></i></span><h3>Drawing and art</h3></li>
+        <li class="interest-card reveal"><span class="interest-icon" aria-hidden="true"><i class="fa-solid fa-feather-pointed"></i></span><h3>Poetry in Kannada</h3></li>
+        <li class="interest-card reveal"><span class="interest-icon" aria-hidden="true"><i class="fa-solid fa-code"></i></span><h3>Learning about new technologies</h3></li>
+        <li class="interest-card reveal"><span class="interest-icon" aria-hidden="true"><i class="fa-solid fa-om"></i></span><h3>Exploring spirituality and living as a Sanatani/Hindustani</h3></li>
+      </ul>
+    </section>
+    <section class="quote-section reveal" id="quote" aria-label="Favorite quote">
+      <div class="quote-card">
+        <blockquote><span class="quote-mark" aria-hidden="true">“</span><p id="quote-text">Janani Janmabhūmishcha Swargādapi Garīyasī</p></blockquote>
+        <button type="button" class="copy-button" aria-label="Copy quote"><i class="fa-regular fa-copy" aria-hidden="true"></i><span aria-live="polite">Copy quote</span></button>
       </div>
     </section>
-    <section id="quote">
-      <div class="favorite-quote">
-        “Janani Janmabhūmishcha Swargādapi Garīyasī”
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <h2 class="section-heading reveal" id="contact-title">Contact &amp; Social</h2>
+      <div class="contact-grid reveal">
+        <a class="social-link" href="mailto:santu.parashetti@gmail.com"><i class="fa-regular fa-envelope" aria-hidden="true"></i>Email</a>
+        <a class="social-link" href="https://www.instagram.com/santuparashetti" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram" aria-hidden="true"></i>Instagram</a>
+        <a class="social-link" href="https://www.linkedin.com/in/santoshparashetti/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin" aria-hidden="true"></i>LinkedIn</a>
+        <a class="social-link" href="https://in.pinterest.com/santuparashetti/sketches/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-pinterest-p" aria-hidden="true"></i>Pinterest</a>
       </div>
     </section>
-    <section id="contact">
-      <div class="section-title">Contact & Social</div>
-      <div class="social-links">
-        <a class="social-link" href="mailto:santu.parashetti@gmail.com"><i class="fa fa-envelope"></i></a>
-        <a class="social-link" href="https://www.instagram.com/santuparashetti" target="_blank"><i class="fab fa-instagram"></i></a>
-        <a class="social-link" href="https://www.linkedin.com/in/santoshparashetti/" target="_blank"><i class="fab fa-linkedin"></i></a>
-        <a class="social-link" href="https://in.pinterest.com/santuparashetti/sketches/" target="_blank"><i class="fab fa-pinterest-p"></i></a>
-      </div>
-    </section>
-  </div>
-  <footer onclick="window.scrollTo({top:0,behavior:'smooth'})">
-    Back To Top ↑
-  </footer>
+  </main>
+  <footer><div class="wrap footer-inner"><a href="#top" class="mark" aria-label="Santosh Parashetti home">S<span>P</span></a><a href="#top" class="back">Back To Top <i class="fa-solid fa-arrow-up" aria-hidden="true"></i></a></div></footer>
+  <script>
+    (() => {
+      const root=document.documentElement, theme=document.querySelector('.theme-toggle');
+      function syncTheme(){const isDark=root.dataset.theme==='dark';theme.setAttribute('aria-label',isDark?'Switch to light theme':'Switch to dark theme');document.querySelector('meta[name=theme-color]').content=isDark?'#101614':'#f4f5ed'}
+      syncTheme();
+      theme.addEventListener('click',()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('sp-theme',root.dataset.theme)}catch(e){}syncTheme()});
+      const photo=document.querySelector('.profile-photo');
+      const hideBroken=()=>{photo.hidden=true};
+      photo.addEventListener('error',hideBroken);
+      if(photo.complete&&!photo.naturalWidth)hideBroken();
+      const progress=document.querySelector('.progress'), nav=[...document.querySelectorAll('nav a')], sections=nav.map(a=>document.querySelector(a.hash));
+      let scheduled=false;
+      function update(){scheduled=false;const total=root.scrollHeight-innerHeight;progress.style.transform='scaleX('+(total>0?Math.min(1,Math.max(0,scrollY/total)):0)+')';let current=null;for(const section of sections){if(section.getBoundingClientRect().top<=innerHeight*.38)current=section.id}if(total>0&&scrollY>=total-3)current='contact';nav.forEach(a=>a.hash==='#'+current?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))}
+      function schedule(){if(!scheduled){scheduled=true;requestAnimationFrame(update)}}
+      window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',schedule);update();
+      if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+        root.classList.add('motion-ready');
+        const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:0.08,rootMargin:'0px 0px 0px 0px'});
+        document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+      }
+      if(matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)').matches){
+        document.querySelectorAll('.interest-card').forEach(card=>card.addEventListener('pointermove',e=>{const r=card.getBoundingClientRect();card.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');card.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%')}));
+        const stage=document.querySelector('.portrait-stage');
+        stage.addEventListener('pointermove',e=>{const r=stage.getBoundingClientRect();stage.style.setProperty('--rx',((e.clientX-r.left)/r.width-.5)*12+'deg');stage.style.setProperty('--ry',((e.clientY-r.top)/r.height-.5)*-12+'deg')});
+        stage.addEventListener('pointerleave',()=>{stage.style.setProperty('--rx','0deg');stage.style.setProperty('--ry','0deg')});
+      }
+      const copy=document.querySelector('.copy-button'), label=copy.querySelector('span');
+      let timer;
+      copy.addEventListener('click',async()=>{
+        const value='“'+document.querySelector('#quote-text').textContent+'”';
+        try{
+          if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(value);
+          else{const t=document.createElement('textarea');t.value=value;t.style.position='fixed';t.style.opacity='0';document.body.append(t);t.select();const ok=document.execCommand('copy');t.remove();copy.focus();if(!ok)throw Error('copy failed')}
+          label.textContent='Copied!';copy.setAttribute('aria-label','Quote copied');
+        }catch(e){label.textContent='Select quote to copy'}
+        clearTimeout(timer);timer=setTimeout(()=>{label.textContent='Copy quote';copy.setAttribute('aria-label','Copy quote')},2200)
+      });
+    })();
+  </script>
 </body>
 </html>
