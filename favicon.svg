@@ -1,7 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="242 253 768 768" width="768" height="768" role="img" aria-labelledby="title">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="234 245 784 784" width="64" height="64" role="img" aria-labelledby="title">
 <title id="title">SP monogram</title>
-<style>@media (prefers-color-scheme: dark){g{fill:#fff}}</style>
-<g fill="#010B29">
+<style>@media (prefers-color-scheme:dark){g{fill:#fff}}</style><g fill="#010B29">
 <path d="M251 601 C264 681 341 724 437 735 C525 745 623 736 655 821 C657 768 617 712 552 691 C470 664 375 675 307 620 C273 593 257 559 269 515 C313 360 460 257 621 257 C833 257 1004 428 1004 637 C1004 841 844 1009 640 1017 C730 991 760 899 760 795 C760 759 754 723 754 689 C754 637 780 614 831 598 C874 584 900 551 900 509 C900 454 856 411 800 411 C745 411 700 455 700 511 C700 562 729 621 738 723 C669 609 635 449 519 449 C476 449 434 477 434 511 C434 537 455 551 486 559 C596 585 737 623 737 808 C737 921 678 1017 608 1017 C413 1017 248 839 248 637 Q248 618 251 601Z"/>
 <circle cx="800" cy="509.5" r="52.7"/>
 </g></svg>
